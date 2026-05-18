@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الداش بورد للتقويم المدرسي — الثانوية الثالثة بالخبر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<script>
+  // ⚙️ إعدادات يمكنك تعديلها
+  const DEFAULTS = {
+    PASSWORD: "banan2025",
+    SECRET_CODE: "admin999"
+  };
+  const TARGET_URL = "https://dashboard20.my.canva.site/dahfdtznluu";
+</script>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --moe-green-darkest: #003b1f;
+    --moe-green-dark: #006338;
+    --moe-green: #00824b;
+    --moe-green-soft: #d4ebd9;
+    --moe-gold: #c9a86a;
+    --moe-cream: #f7f4ee;
+    --bg: #f4f7f4;
+    --surface: #ffffff;
+    --text: #1a2e22;
+    --text-dim: #5a6e62;
+    --text-soft: #8a9990;
+    --border: #e3ebe5;
+  }
+
+  html, body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse at top left, rgba(0, 130, 75, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(201, 168, 106, 0.08) 0%, transparent 50%),
+      var(--bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    background: linear-gradient(135deg, var(--moe-green-dark) 0%, var(--moe-green) 100%);
+    color: white;
+    padding: 20px 0;
+    box-shadow: 0 8px 24px rgba(0, 99, 56, 0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .topbar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 90% 50%, rgba(201, 168, 106, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 10% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .topbar-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .school-logo {
+    width: 56px;
+    height: 56px;
+    background: white;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+  }
+
+  .school-logo svg { width: 32px; height: 32px; }
+
+  .school-info h1 {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .school-info p {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-top: 2px;
+    font-weight: 300;
+  }
+
+  .main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+
+  .cta-card {
+    background: linear-gradient(135deg, var(--surface) 0%, #fbfdfb 100%);
+    border-radius: 28px;
+    padding: 56px 44px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 99, 56, 0.12);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .cta-card::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: -80px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(0, 130, 75, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cta-card::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    right: -60px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(201, 168, 106, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cta-content { position: relative; z-index: 1; }
+
+  .moe-logo-wrap {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 24px;
+    background: white;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 32px rgba(0, 99, 56, 0.15);
+    padding: 18px;
+    position: relative;
+  }
+
+  .moe-logo-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid var(--moe-green-soft);
+    border-radius: 28px;
+    opacity: 0.5;
+  }
+
+  .moe-logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .cta-badge {
+    display: inline-block;
+    background: var(--moe-green-soft);
+    color: var(--moe-green-dark);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .cta-title {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--moe-green-darkest);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .cta-subtitle {
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .cta-btn {
+    background: linear-gradient(135deg, var(--moe-green) 0%, var(--moe-green-dark) 100%);
+    color: white;
+    border: none;
+    padding: 20px 36px;
+    border-radius: 18px;
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 12px 28px rgba(0, 99, 56, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(0, 99, 56, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .cta-btn:hover::before { transform: translateX(100%); }
+
+  .cta-btn svg { width: 20px; height: 20px; transition: transform 0.3s; }
+
+  .cta-btn:hover svg { transform: translateX(-4px); }
+
+  .cta-note {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .cta-note svg { width: 14px; height: 14px; }
+
+  .footer {
+    padding: 20px 24px;
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 13px;
+  }
+
+  /* النوافذ المنبثقة */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 35, 18, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.active {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 40px 32px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 30px 80px rgba(0, 35, 18, 0.4);
+    animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.92) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, var(--moe-green) 0%, var(--moe-green-dark) 100%);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(0, 99, 56, 0.25);
+  }
+
+  .modal-icon svg { width: 28px; height: 28px; color: white; }
+
+  .modal h3 {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 22px;
+    text-align: center;
+    color: var(--moe-green-darkest);
+    margin-bottom: 6px;
+  }
+
+  .modal-subtitle {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .modal-input {
+    width: 100%;
+    padding: 16px 18px;
+    background: var(--moe-cream);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    text-align: center;
+    letter-spacing: 2px;
+    color: var(--text);
+    transition: all 0.3s;
+    direction: ltr;
+  }
+
+  .modal-input::placeholder {
+    color: var(--text-soft);
+    letter-spacing: normal;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .modal-input:focus {
+    outline: none;
+    border-color: var(--moe-green);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(0, 130, 75, 0.08);
+  }
+
+  .modal-input.error {
+    border-color: #d04545;
+    animation: shake 0.4s;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  .modal-message {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 13px;
+    min-height: 20px;
+    padding: 0 8px;
+  }
+
+  .modal-message.error { color: #d04545; }
+  .modal-message.success { color: var(--moe-green); }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .modal-btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .modal-btn-primary {
+    background: linear-gradient(135deg, var(--moe-green) 0%, var(--moe-green-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 99, 56, 0.25);
+  }
+
+  .modal-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 99, 56, 0.32);
+  }
+
+  .modal-btn-secondary {
+    background: var(--moe-cream);
+    color: var(--text-dim);
+  }
+
+  .modal-btn-secondary:hover { background: var(--border); }
+
+  .info-banner {
+    background: rgba(201, 168, 106, 0.1);
+    border: 1px solid rgba(201, 168, 106, 0.25);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 18px;
+    font-size: 12px;
+    color: #8a6e3a;
+    line-height: 1.7;
+    text-align: right;
+  }
+
+  .info-banner code {
+    background: rgba(0, 0, 0, 0.06);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    color: var(--moe-green-dark);
+    direction: ltr;
+    display: inline-block;
+  }
+
+  @media (max-width: 600px) {
+    .school-info h1 { font-size: 16px; }
+    .cta-card { padding: 40px 28px; }
+    .cta-title { font-size: 22px; }
+    .moe-logo-wrap { width: 120px; height: 120px; padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-content">
+    <div class="school-logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 4L4 10v12c0 6 12 8 12 8s12-2 12-8V10L16 4z" stroke="#006338" stroke-width="2" fill="#d4ebd9"/>
+        <path d="M11 16l3 3 7-7" stroke="#006338" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="school-info">
+      <h1>الثانوية الثالثة بالخبر</h1>
+      <p>إدارة تعليم المنطقة الشرقية</p>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="cta-card">
+    <div class="cta-content">
+      <div class="moe-logo-wrap">
+        <img
+          src="data:image/png;base64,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"
+          alt="شعار وزارة التعليم"
+          class="moe-logo-img"
+        >
+      </div>
+
+      <span class="cta-badge">العام الدراسي 1447هـ</span>
+      <h2 class="cta-title">الداش بورد للتقويم المدرسي</h2>
+      <p class="cta-subtitle">اضغطي على الزر أدناه للوصول إلى لوحة التقويم المدرسي الكاملة</p>
+
+      <button class="cta-btn" id="openDashboardBtn">
+        <span>لعرض الداش بورد اضغطي هنا</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+      </button>
+
+      <div class="cta-note">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C8.7 1 6 3.7 6 7v3H5c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-9c0-1.1-.9-2-2-2h-1V7c0-3.3-2.7-6-6-6zm0 2c2.2 0 4 1.8 4 4v3H8V7c0-2.2 1.8-4 4-4z"/></svg>
+        <span>الوصول للوحة محمي برقم سري</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  الثانوية الثالثة بالخبر © 1447هـ
+</div>
+
+<!-- نافذة الرقم السري -->
+<div class="modal-backdrop" id="passwordModal">
+  <div class="modal">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C8.7 1 6 3.7 6 7v3H5c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-9c0-1.1-.9-2-2-2h-1V7c0-3.3-2.7-6-6-6zm0 2c2.2 0 4 1.8 4 4v3H8V7c0-2.2 1.8-4 4-4zm0 11c1.1 0 2 .9 2 2 0 .7-.4 1.4-1 1.7V20h-2v-2.3c-.6-.3-1-1-1-1.7 0-1.1.9-2 2-2z"/></svg>
+    </div>
+    <h3>دخول محمي</h3>
+    <p class="modal-subtitle">أدخلي الرقم السري للوصول إلى اللوحة</p>
+
+    <input type="password" class="modal-input" id="passwordInput" placeholder="••••••••" autocomplete="off">
+
+    <div class="modal-message" id="passwordMessage"></div>
+
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-secondary" id="cancelPasswordBtn">إلغاء</button>
+      <button class="modal-btn modal-btn-primary" id="submitPasswordBtn">دخول</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تغيير الرقم السري -->
+<div class="modal-backdrop" id="changeModal">
+  <div class="modal">
+    <div class="modal-icon" style="background: linear-gradient(135deg, var(--moe-gold) 0%, #a88a52 100%);">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+    </div>
+    <h3>تغيير الرقم السري</h3>
+    <p class="modal-subtitle">قومي بتعيين رقم سري جديد</p>
+
+    <input type="text" class="modal-input" id="newPassword" placeholder="الرقم السري الجديد" autocomplete="off" style="margin-bottom: 12px;">
+    <input type="text" class="modal-input" id="confirmPassword" placeholder="تأكيد الرقم السري" autocomplete="off">
+
+    <div class="modal-message" id="changeMessage"></div>
+
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-secondary" id="cancelChangeBtn">إلغاء</button>
+      <button class="modal-btn modal-btn-primary" id="saveChangeBtn">حفظ</button>
+    </div>
+
+    <div class="info-banner">
+      <strong>ملاحظة:</strong> الرقم الجديد يحفظ في هذا المتصفح فقط. لتغيير الرقم بشكل دائم على كل الأجهزة، عدّلي قيمة <code>PASSWORD</code> داخل ملف الكود.
+    </div>
+  </div>
+</div>
+
+<script>
+  function getCurrentPassword() {
+    return localStorage.getItem('dashboard_pw') || DEFAULTS.PASSWORD;
+  }
+
+  function setCurrentPassword(pw) {
+    localStorage.setItem('dashboard_pw', pw);
+  }
+
+  const openBtn         = document.getElementById('openDashboardBtn');
+  const pwModal         = document.getElementById('passwordModal');
+  const pwInput         = document.getElementById('passwordInput');
+  const pwMessage       = document.getElementById('passwordMessage');
+  const submitPwBtn     = document.getElementById('submitPasswordBtn');
+  const cancelPwBtn     = document.getElementById('cancelPasswordBtn');
+  const changeModal     = document.getElementById('changeModal');
+  const newPwInput      = document.getElementById('newPassword');
+  const confirmPwInput  = document.getElementById('confirmPassword');
+  const changeMessage   = document.getElementById('changeMessage');
+  const saveChangeBtn   = document.getElementById('saveChangeBtn');
+  const cancelChangeBtn = document.getElementById('cancelChangeBtn');
+
+  openBtn.addEventListener('click', () => {
+    pwModal.classList.add('active');
+    pwMessage.textContent = '';
+    pwMessage.className = 'modal-message';
+    setTimeout(() => pwInput.focus(), 200);
+  });
+
+  function closePwModal() {
+    pwModal.classList.remove('active');
+    pwInput.value = '';
+    pwMessage.textContent = '';
+    pwMessage.className = 'modal-message';
+  }
+
+  cancelPwBtn.addEventListener('click', closePwModal);
+  pwModal.addEventListener('click', e => { if (e.target === pwModal) closePwModal(); });
+
+  function attemptLogin() {
+    const entered = pwInput.value.trim();
+    if (!entered) {
+      pwInput.classList.add('error');
+      setTimeout(() => pwInput.classList.remove('error'), 400);
+      return;
+    }
+    if (entered === DEFAULTS.SECRET_CODE) {
+      closePwModal();
+      openChangeModal();
+      return;
+    }
+    if (entered === getCurrentPassword()) {
+      pwMessage.textContent = '✓ تم التحقق — جاري التحويل...';
+      pwMessage.className = 'modal-message success';
+      submitPwBtn.disabled = true;
+      // التحويل المباشر لرابط الكانفا
+      setTimeout(() => {
+        try {
+          window.location.assign(TARGET_URL);
+        } catch (err) {
+          window.location.href = TARGET_URL;
+        }
+      }, 600);
+      return;
+    }
+    pwInput.classList.add('error');
+    pwMessage.textContent = '✗ الرقم السري غير صحيح';
+    pwMessage.className = 'modal-message error';
+    setTimeout(() => pwInput.classList.remove('error'), 400);
+    pwInput.select();
+  }
+
+  submitPwBtn.addEventListener('click', attemptLogin);
+  pwInput.addEventListener('keypress', e => { if (e.key === 'Enter') attemptLogin(); });
+
+  function openChangeModal() {
+    changeModal.classList.add('active');
+    setTimeout(() => newPwInput.focus(), 200);
+  }
+
+  function closeChangeModal() {
+    changeModal.classList.remove('active');
+    newPwInput.value = '';
+    confirmPwInput.value = '';
+    changeMessage.textContent = '';
+    changeMessage.className = 'modal-message';
+  }
+
+  cancelChangeBtn.addEventListener('click', closeChangeModal);
+  changeModal.addEventListener('click', e => { if (e.target === changeModal) closeChangeModal(); });
+
+  function saveNewPassword() {
+    const pw1 = newPwInput.value.trim();
+    const pw2 = confirmPwInput.value.trim();
+    if (!pw1 || pw1.length < 4) {
+      changeMessage.textContent = 'الرقم السري يجب أن يكون 4 أحرف على الأقل';
+      changeMessage.className = 'modal-message error';
+      return;
+    }
+    if (pw1 !== pw2) {
+      changeMessage.textContent = 'الرقمان غير متطابقين';
+      changeMessage.className = 'modal-message error';
+      return;
+    }
+    setCurrentPassword(pw1);
+    changeMessage.textContent = '✓ تم حفظ الرقم السري الجديد بنجاح';
+    changeMessage.className = 'modal-message success';
+    setTimeout(closeChangeModal, 1400);
+  }
+
+  saveChangeBtn.addEventListener('click', saveNewPassword);
+  confirmPwInput.addEventListener('keypress', e => { if (e.key === 'Enter') saveNewPassword(); });
+</script>
+
+</body>
+</html>
